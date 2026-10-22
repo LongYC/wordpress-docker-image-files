@@ -4,7 +4,7 @@
 # PLEASE DO NOT EDIT IT DIRECTLY.
 #
 
-FROM php:8.1-fpm
+FROM php:8.2.35-fpm-bookworm
 
 # persistent dependencies
 RUN set -eux; \
@@ -111,8 +111,8 @@ RUN { \
 	} > /usr/local/etc/php/conf.d/error-logging.ini
 
 RUN set -eux; \
-	version='6.6.2'; \
-	sha1='7acbf69d5fdaf804e3db322bad23b08d2e2e42ec'; \
+	version='6.6.10'; \
+	sha1='643d425b21cedbdfe9ad0266d7f0e55db5222514'; \
 	\
 	curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; \
 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; \
